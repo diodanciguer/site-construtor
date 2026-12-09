@@ -1,27 +1,13 @@
-/**
- * CONFIGURAÇÃO CENTRAL DO SITE
- * -------------------------------------------------------------------
- * Edite apenas este arquivo para personalizar o nome do seu sogro,
- * número do WhatsApp, cidade, textos e fotos das obras!
- */
-
 export const siteConfig = {
-  // Nome exibido no cabeçalho, título e rodapé
   nomeMarca: "Jorge Construtor",
   subtituloMarca: "Construção Civil & Acabamentos",
   nomeResponsavel: "Jorge",
-
-  // WhatsApp no formato internacional: 55 + DDD + número (apenas dígitos)
   whatsappNumero: "5511999999999",
   whatsappExibicao: "(11) 99999-9999",
   whatsappMensagemPadrao:
     "Olá! Vi o seu site e gostaria de solicitar um orçamento para uma obra.",
-
-  // Localização e atendimento
   cidadeRegiao: "São Paulo e Região",
   horarioAtendimento: "Seg a Sáb • 07h às 18h",
-
-  // Números de destaque na capa
   destaques: [
     { valor: "+15 anos", label: "de experiência em obras" },
     { valor: "100%", label: "acabamento fino e alinhado" },
@@ -29,9 +15,6 @@ export const siteConfig = {
   ],
 };
 
-/**
- * Gera o link direto do WhatsApp com mensagem pré-preenchida.
- */
 export function getWhatsAppUrl(mensagem?: string): string {
   const texto = encodeURIComponent(
     mensagem || siteConfig.whatsappMensagemPadrao

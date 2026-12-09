@@ -5,7 +5,6 @@ import WhatsAppIcon from "./WhatsAppIcon.astro";
 
 <section id="antes-depois" class="bg-stone-warm py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    <!-- Cabeçalho da seção -->
     <div class="reveal flex flex-col justify-between gap-4 md:flex-row md:items-end">
       <div class="max-w-2xl">
         <span
@@ -45,17 +44,14 @@ import WhatsAppIcon from "./WhatsAppIcon.astro";
       </div>
     </div>
 
-    <!-- Grid de comparadores -->
     <div class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
       {
         antesEDepois.map((item) => (
           <article class="reveal group flex flex-col overflow-hidden rounded-3xl border border-obsidian/10 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl">
-            <!-- Comparador Interativo -->
             <div
               class="ba-container relative aspect-[4/3] w-full select-none overflow-hidden bg-obsidian"
               data-position="50"
             >
-              <!-- Imagem DEPOIS (fundo completo) -->
               <img
                 src={item.imagemDepois}
                 alt={`Depois: ${item.titulo}`}
@@ -63,7 +59,6 @@ import WhatsAppIcon from "./WhatsAppIcon.astro";
                 loading="lazy"
               />
 
-              <!-- Imagem ANTES (recortada dinamicamente via clip-path) -->
               <img
                 src={item.imagemAntes}
                 alt={`Antes: ${item.titulo}`}
@@ -72,7 +67,6 @@ import WhatsAppIcon from "./WhatsAppIcon.astro";
                 loading="lazy"
               />
 
-              <!-- Etiquetas ANTES e DEPOIS -->
               <span class="pointer-events-none absolute left-4 top-4 rounded-full bg-obsidian/80 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
                 Antes
               </span>
@@ -80,7 +74,6 @@ import WhatsAppIcon from "./WhatsAppIcon.astro";
                 Depois
               </span>
 
-              <!-- Linha divisória e puxador circular -->
               <div
                 class="ba-divider pointer-events-none absolute inset-y-0 left-1/2 z-10 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_12px_rgba(0,0,0,0.65)]"
               >
@@ -101,7 +94,6 @@ import WhatsAppIcon from "./WhatsAppIcon.astro";
                 </div>
               </div>
 
-              <!-- Input Range invisível (mouse, toque no celular e teclado) -->
               <input
                 type="range"
                 min="0"
@@ -112,7 +104,6 @@ import WhatsAppIcon from "./WhatsAppIcon.astro";
               />
             </div>
 
-            <!-- Conteúdo do card -->
             <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
               <div>
                 <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">

@@ -25,7 +25,6 @@ const categorias = ["Todas", "Construção", "Pisos", "Reformas"];
         </p>
       </div>
 
-      <!-- Filtros por categoria -->
       <div
         class="flex flex-wrap gap-2"
         role="tablist"
@@ -49,7 +48,6 @@ const categorias = ["Todas", "Construção", "Pisos", "Reformas"];
       </div>
     </div>
 
-    <!-- Grid de obras -->
     <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
       {
         obrasRealizadas.map((obra) => (
@@ -127,7 +125,6 @@ const categorias = ["Todas", "Construção", "Pisos", "Reformas"];
     </div>
   </div>
 
-  <!-- Modal Lightbox para ampliar fotos -->
   <div
     id="lightbox-modal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/90 p-4 backdrop-blur-md"
@@ -187,7 +184,6 @@ const categorias = ["Todas", "Construção", "Pisos", "Reformas"];
 </section>
 
 <script>
-  // Filtro de categorias
   const filterBtns = document.querySelectorAll(".portfolio-filter");
   const cards = document.querySelectorAll(".portfolio-card");
 
@@ -220,7 +216,6 @@ const categorias = ["Todas", "Construção", "Pisos", "Reformas"];
     });
   });
 
-  // Lightbox
   const modal = document.getElementById("lightbox-modal");
   const modalImg = document.getElementById("lightbox-img") as HTMLImageElement | null;
   const modalTitle = document.getElementById("lightbox-title");
