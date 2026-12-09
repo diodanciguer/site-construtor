@@ -1,0 +1,17 @@
+---
+import { getWhatsAppUrl } from "../data/site";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+
+const whatsappLink = getWhatsAppUrl();
+---
+
+<a
+  href={whatsappLink}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Falar agora pelo WhatsApp"
+  class="whatsapp-pulse group fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full bg-whatsapp p-4 text-obsidian shadow-2xl shadow-obsidian/30 transition-all duration-200 hover:scale-105 hover:bg-whatsapp-dark hover:text-white active:scale-95 sm:bottom-7 sm:right-7 sm:px-5 sm:py-3.5"
+>
+  <WhatsAppIcon class="h-6 w-6 shrink-0" />
+  <span class="hidden text-sm font-bold sm:inline">Orçamento no WhatsApp</span>
+</a>

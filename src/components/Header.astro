@@ -1,0 +1,178 @@
+---
+import { siteConfig, getWhatsAppUrl } from "../data/site";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+
+const whatsappLink = getWhatsAppUrl();
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-40 transition-all duration-300 bg-obsidian/75 backdrop-blur-md border-b border-white/10"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+    <!-- Marca -->
+    <a href="#inicio" class="group flex items-center gap-3">
+      <div
+        class="flex h-10 w-10 items-center justify-center rounded-xl bg-terracotta text-white shadow-sm transition-transform duration-200 group-hover:scale-105"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-5 w-5"
+        >
+          <path d="M3 10.5 12 3l9 7.5"></path>
+          <path d="M5 9.5V20h14V9.5"></path>
+          <path d="M9.5 20v-6h5v6"></path>
+        </svg>
+      </div>
+      <div class="leading-tight">
+        <span class="block font-display text-base font-bold tracking-tight text-white sm:text-lg">
+          {siteConfig.nomeMarca}
+        </span>
+        <span class="block text-[11px] font-medium uppercase tracking-widest text-white/60">
+          {siteConfig.subtituloMarca}
+        </span>
+      </div>
+    </a>
+
+    <!-- Navegação Desktop -->
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Navegação principal">
+      <a
+        href="#antes-depois"
+        class="text-sm font-medium text-white/80 transition-colors hover:text-white"
+      >
+        Antes e Depois
+      </a>
+      <a
+        href="#servicos"
+        class="text-sm font-medium text-white/80 transition-colors hover:text-white"
+      >
+        Serviços
+      </a>
+      <a
+        href="#obras"
+        class="text-sm font-medium text-white/80 transition-colors hover:text-white"
+      >
+        Trabalhos Feitos
+      </a>
+      <a
+        href="#como-funciona"
+        class="text-sm font-medium text-white/80 transition-colors hover:text-white"
+      >
+        Orçamento
+      </a>
+    </nav>
+
+    <!-- Botão WhatsApp + Menu Mobile -->
+    <div class="flex items-center gap-2.5">
+      <a
+        href={whatsappLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full bg-whatsapp px-4 py-2 text-sm font-semibold text-obsidian shadow-sm transition-all duration-200 hover:bg-whatsapp-dark hover:text-white active:scale-95 sm:px-5"
+      >
+        <WhatsAppIcon class="h-4 w-4" />
+        <span class="hidden sm:inline">Chamar no WhatsApp</span>
+        <span class="sm:hidden">WhatsApp</span>
+      </a>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 text-white transition-colors hover:bg-white/10 md:hidden"
+      >
+        <svg
+          id="menu-icon-open"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-5 w-5"
+        >
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+        <svg
+          id="menu-icon-close"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="hidden h-5 w-5"
+        >
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menu Mobile -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-white/10 bg-obsidian/95 px-4 pb-5 pt-3 backdrop-blur-lg md:hidden"
+  >
+    <nav class="flex flex-col gap-1">
+      <a
+        href="#antes-depois"
+        class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-medium text-white/90 hover:bg-white/10"
+      >
+        Antes e Depois
+      </a>
+      <a
+        href="#servicos"
+        class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-medium text-white/90 hover:bg-white/10"
+      >
+        Serviços
+      </a>
+      <a
+        href="#obras"
+        class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-medium text-white/90 hover:bg-white/10"
+      >
+        Trabalhos Feitos
+      </a>
+      <a
+        href="#como-funciona"
+        class="mobile-nav-link rounded-xl px-3 py-2.5 text-base font-medium text-white/90 hover:bg-white/10"
+      >
+        Orçamento Rápido
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuBtn = document.getElementById("mobile-menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const iconOpen = document.getElementById("menu-icon-open");
+  const iconClose = document.getElementById("menu-icon-close");
+  const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+
+  function toggleMenu(forceClose = false) {
+    if (!mobileMenu || !menuBtn || !iconOpen || !iconClose) return;
+    const isHidden = forceClose ? true : !mobileMenu.classList.contains("hidden");
+    mobileMenu.classList.toggle("hidden", isHidden);
+    iconOpen.classList.toggle("hidden", !isHidden);
+    iconClose.classList.toggle("hidden", isHidden);
+    menuBtn.setAttribute("aria-expanded", String(!isHidden));
+  }
+
+  menuBtn?.addEventListener("click", () => toggleMenu());
+  mobileLinks.forEach((link) =>
+    link.addEventListener("click", () => toggleMenu(true))
+  );
+</script>

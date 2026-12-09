@@ -1,0 +1,55 @@
+---
+import { siteConfig, getWhatsAppUrl } from "../data/site";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+
+const anoAtual = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/10 bg-obsidian py-12 text-white">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div
+      class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"
+    >
+      <div>
+        <span class="font-display text-xl font-bold text-white">
+          {siteConfig.nomeMarca}
+        </span>
+        <p class="mt-1 text-sm text-white/60">
+          {siteConfig.subtituloMarca} • {siteConfig.cidadeRegiao}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-sm text-white/70">
+        <a href="#antes-depois" class="transition-colors hover:text-white">
+          Antes e Depois
+        </a>
+        <a href="#servicos" class="transition-colors hover:text-white">
+          Serviços
+        </a>
+        <a href="#obras" class="transition-colors hover:text-white">
+          Trabalhos Feitos
+        </a>
+        <a
+          href={getWhatsAppUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 font-semibold text-whatsapp transition-colors hover:text-white"
+        >
+          <WhatsAppIcon class="h-4 w-4" />
+          <span>{siteConfig.whatsappExibicao}</span>
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="mt-8 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex sm:items-center sm:justify-between"
+    >
+      <p>
+        © {anoAtual} {siteConfig.nomeMarca}. Todos os direitos reservados.
+      </p>
+      <p class="mt-2 sm:mt-0">
+        Construção de casas, pisos, porcelanatos e acabamentos.
+      </p>
+    </div>
+  </div>
+</footer>

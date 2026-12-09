@@ -1,0 +1,109 @@
+---
+import { siteConfig, getWhatsAppUrl } from "../data/site";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+
+const whatsappLink = getWhatsAppUrl(
+  "Olá! Quero conversar sobre um orçamento para a minha obra."
+);
+
+const passos = [
+  {
+    numero: "01",
+    titulo: "Chame direto no WhatsApp",
+    descricao:
+      "Sem preencher formulários longos. Você manda uma mensagem rápida contando o que precisa ou enviando uma foto do espaço.",
+  },
+  {
+    numero: "02",
+    titulo: "Visita e orçamento claro",
+    descricao:
+      "Avaliamos o serviço com transparência, explicando prazos, etapas e materiais necessários sem surpresas.",
+  },
+  {
+    numero: "03",
+    titulo: "Obra bem feita e no prazo",
+    descricao:
+      "Execução caprichosa, ambiente organizado e acabamento fino para você receber sua casa ou piso impecável.",
+  },
+];
+---
+
+<section id="como-funciona" class="bg-sand py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <!-- 3 passos simples -->
+    <div class="reveal text-center max-w-2xl mx-auto">
+      <span
+        class="inline-block text-xs font-bold uppercase tracking-[0.18em] text-terracotta"
+      >
+        Contato Direto
+      </span>
+      <h2
+        class="mt-2 font-display text-3xl font-bold tracking-tight text-obsidian sm:text-4xl"
+      >
+        Sem burocracia. Do primeiro contato à obra pronta.
+      </h2>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {
+        passos.map((passo) => (
+          <div class="reveal rounded-3xl border border-obsidian/10 bg-white p-7 shadow-xs">
+            <span class="font-display text-3xl font-extrabold text-terracotta/85">
+              {passo.numero}
+            </span>
+            <h3 class="mt-4 font-display text-xl font-bold text-obsidian">
+              {passo.titulo}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-obsidian/70 sm:text-base">
+              {passo.descricao}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Banner Final de Chamada Direta no WhatsApp -->
+    <div
+      class="reveal mt-16 overflow-hidden rounded-[2rem] bg-obsidian px-6 py-12 text-center text-white shadow-2xl sm:px-12 sm:py-16"
+    >
+      <div class="mx-auto max-w-2xl">
+        <span
+          class="inline-flex items-center gap-2 rounded-full bg-whatsapp/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-whatsapp"
+        >
+          <span class="h-2 w-2 rounded-full bg-whatsapp"></span>
+          Atendimento rápido
+        </span>
+
+        <h2
+          class="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
+        >
+          Vai construir, reformar ou trocar o piso?
+        </h2>
+
+        <p class="mt-4 text-base text-white/75 sm:text-lg">
+          Clique no botão abaixo e fale diretamente com{" "}
+          <strong class="font-semibold text-white">
+            {siteConfig.nomeResponsavel}
+          </strong>{" "}
+          no WhatsApp. Resposta rápida e orçamento sem compromisso em{" "}
+          {siteConfig.cidadeRegiao}.
+        </p>
+
+        <div class="mt-8 flex flex-col items-center justify-center gap-3">
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-3 rounded-full bg-whatsapp px-8 py-4 text-base font-bold text-obsidian shadow-xl shadow-whatsapp/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-whatsapp-dark hover:text-white active:scale-95 sm:text-lg"
+          >
+            <WhatsAppIcon class="h-6 w-6" />
+            <span>Falar agora no WhatsApp</span>
+          </a>
+          <span class="text-xs text-white/55">
+            {siteConfig.whatsappExibicao} • {siteConfig.horarioAtendimento}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
