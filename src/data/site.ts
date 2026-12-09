@@ -2,8 +2,8 @@ export const siteConfig = {
   nomeMarca: "Jorge Construtor",
   subtituloMarca: "Construção Civil & Acabamentos",
   nomeResponsavel: "Jorge",
-  whatsappNumero: "5511999999999",
-  whatsappExibicao: "(11) 99999-9999",
+  whatsappNumero: "5512976043561",
+  whatsappExibicao: "(12) 97604-3561",
   whatsappMensagemPadrao:
     "Olá! Vi o seu site e gostaria de solicitar um orçamento para uma obra.",
   cidadeRegiao: "São Paulo e Região",
